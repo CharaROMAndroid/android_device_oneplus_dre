@@ -72,4 +72,11 @@ void vendor_load_properties() {
     // T-Mobile (dre8t) or Metro by T-Mobile (dre8m)
     if (prj_codename != "dre9")
         OverrideCarrierProperties();
+
+    // Oplus ABL appends a trailing androidboot.mode=normal after the charger
+    // entries, so trust startupmode for off-mode charging.
+    if (GetProperty("ro.boot.startupmode", "") == "dc_charger") {
+        OverrideProperty("ro.bootmode", "charger");
+        OverrideProperty("ro.boot.mode", "charger");
+    }
 }
